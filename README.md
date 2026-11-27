@@ -77,6 +77,10 @@ pip install -r requirements.txt
 pip install wilds==2.0.0      # only needed for FMoW
 ```
 
+`requirements.txt` pins the versions used for the paper (torch 2.6.0, open_clip 2.32.0,
+transformers 4.52.3). Use these to reproduce the reported numbers: with other `open_clip` / `torch`
+versions the CLIP embeddings change slightly, which can shift Waterbirds results by several points.
+
 
 ### Supported backbones
 
