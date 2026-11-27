@@ -1,0 +1,14 @@
+# Tested with Python 3.10 and the versions in brackets.
+torch>=2.0            # 2.7.1
+torchvision>=0.15     # 0.22.1
+open_clip_torch>=2.23.0   # 2.23.0  (>=2.23 is required for BiomedCLIP)
+timm>=0.9.8           # 1.0.16
+transformers>=4.35    # 4.35.2   (ALIGN / AltCLIP)
+huggingface_hub>=0.20 # 0.33.2
+numpy                 # 2.2.6
+pandas>=2.0           # 2.3.1
+scikit-learn          # 1.7.0
+Pillow                # 11.3.0
+tqdm                  # 4.67.1
+# FMoW only:
+# wilds==2.0.0
