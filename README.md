@@ -50,12 +50,12 @@ DAT/
 │   ├── density.py        # SLOF density estimator
 │   ├── selection.py      # herding / k-center reference-set selection
 │   ├── models.py         # CLIP (open_clip), BiomedCLIP, ALIGN, AltCLIP wrappers
-│   ├── datasets.py       # Waterbirds, CelebA, COVID-19, ISIC loaders
+│   ├── datasets.py       # Waterbirds, CelebA, COVID-19 loaders
 │   ├── prompts.py        # class, group and attribute prompts
 │   ├── scoring.py        # DAT scoring + WG / Avg / Gap metrics
 │   └── io_utils.py       # run folders, write-once outputs
 ├── scripts/
-│   ├── compute_scores.py # Waterbirds / CelebA / COVID-19 (/ ISIC)
+│   ├── compute_scores.py # Waterbirds / CelebA / COVID-19
 │   ├── run_fmow.py       # FMoW
 │   ├── evaluate.py       # re-score a saved scores.csv (e.g. a different λ)
 │   └── reproduce_paper.sh
