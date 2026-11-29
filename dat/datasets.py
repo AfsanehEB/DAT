@@ -7,8 +7,6 @@ Expected layouts (``root`` is what you pass as ``--data_root``):
 Waterbirds   root/metadata.csv, root/<img_filename>         (y: landbird=0 / waterbird=1, a: land=0 / water=1)
 CelebA       root/list_attr_celeba.txt, root/list_eval_partition.txt, root/img_align_celeba/*.jpg
              (y: Blond_Hair, a: Male)
-ISIC         root/trap-sets/isic_annotated_{train,test}{seed}.csv, root/ISIC2018_Task1-2_Training_Input/
-             (y: benign=0 / malignant=1, a: colour patch)
 COVID        root/metadata.csv, root/images/       (ieee8023/covid-chestxray-dataset)
              (y: COVID-19 pneumonia, a: male=1 / female=0)
 """
@@ -62,27 +60,6 @@ class CelebA(_Base):
         super().__init__(files, meta[target].values, meta[attribute].values, preprocess)
 
 
-class ISIC(_Base):
-    """ISIC 2018 with the 'trap-sets' colour-patch annotations.
-
-    The annotated test file is split 20/80 into val/test with ``random_state=0``.
-    """
-
-    def __init__(self, root, split, preprocess, seed=1):
-        split_dir = osp.join(root, "trap-sets")
-        img_dir = osp.join(root, "ISIC2018_Task1-2_Training_Input")
-        if split == "train":
-            meta = pd.read_csv(osp.join(split_dir, f"isic_annotated_train{seed}.csv"))
-        else:
-            from sklearn.model_selection import train_test_split
-
-            tv = pd.read_csv(osp.join(split_dir, f"isic_annotated_test{seed}.csv"))
-            idx_val, idx_test = train_test_split(np.arange(len(tv)), test_size=0.8, random_state=0)
-            meta = tv.iloc[idx_val if split == "val" else idx_test]
-        files = [osp.join(img_dir, f) for f in meta["image"]]
-        super().__init__(files, meta["label"].values, meta["patches"].values, preprocess)
-
-
 class COVID(_Base):
     """COVID-19 chest X-rays (pneumonia vs. not), spurious attribute = sex.
 
@@ -114,4 +91,4 @@ class COVID(_Base):
         super().__init__(files, y, a, preprocess)
 
 
-DATASETS = {"waterbirds": Waterbirds, "celeba": CelebA, "isic": ISIC, "covid": COVID}
+DATASETS = {"waterbirds": Waterbirds, "celeba": CelebA, "covid": COVID}

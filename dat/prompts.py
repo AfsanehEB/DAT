@@ -27,16 +27,6 @@ PROMPTS = {
         },
         "attributes": ["A photo of a female", "A photo of a male"],
     },
-    "isic": {
-        "classes": ["This is a benign lesion", "This is a malignant lesion"],
-        "groups": {
-            (0, 1): "This is a benign lesion with color patch",
-            (1, 0): "This is a malignant lesion with no color patch",
-            (0, 0): "This is a benign lesion with no color patch",
-            (1, 1): "This is a malignant lesion with color patch",
-        },
-        "attributes": ["There exists no color patch", "There exists a color patch"],
-    },
     "covid": {
         "classes": ["an X-ray image of a chest without Pneumonia", "an X-ray image of a chest with Pneumonia"],
         "groups": {

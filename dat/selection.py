@@ -12,7 +12,7 @@ Three ways of assigning the attribute ``a`` of the pool samples are supported:
                             the target attribute, keep those above ``conf_thresh``
                             and top up with the most probable remaining ones
                             (up to ``cand_factor * k`` candidates), then herd (DAT*,
-                            used for Waterbirds / ISIC).
+                            used for Waterbirds).
 """
 
 from collections import defaultdict

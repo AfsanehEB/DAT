@@ -1,7 +1,7 @@
 """Stage 1 (binary benchmarks): build reference sets, compute SLOF densities and
 cosine similarities for every test image, save them to a CSV and evaluate DAT.
 
-Datasets: waterbirds, celeba, isic, covid.
+Datasets: waterbirds, celeba, covid.
 Attribute source for the reference sets:
     --attr metadata   -> DAT  (ground-truth spurious attribute labels)
     --attr zeroshot   -> DAT* (attribute inferred zero-shot from attribute prompts)
@@ -49,10 +49,6 @@ CONFIG = {
     "celeba": dict(ref_split="val", num_per_group=128, k=10, groups=ALL_GROUPS,
                    zeroshot_mode="zeroshot_argmax", normalize_query=False,
                    batch_size=512, drop_last=True, eps=1e-4, use_abs=False),
-    # Group (malignant, colour patch) has only 2 training images, so it is not used.
-    "isic": dict(ref_split="train", num_per_group=40, k=10, groups=[(0, 0), (0, 1), (1, 0)],
-                 zeroshot_mode="zeroshot_confident", normalize_query=True,
-                 batch_size=256, drop_last=False, eps=1e-4, use_abs=True),
     # COVID was evaluated with batch size 2 and drop_last=True (144 of 145 test images).
     "covid": dict(ref_split="train", num_per_group=40, k=10, groups=ALL_GROUPS,
                   zeroshot_mode="zeroshot_argmax", normalize_query=True,
@@ -60,7 +56,7 @@ CONFIG = {
 }
 # ALIGN / AltCLIP CelebA runs used batch 256 without drop_last.
 HF_OVERRIDES = {"celeba": dict(batch_size=256, drop_last=False)}
-DEFAULT_MODEL = {"waterbirds": "ViT-L-14", "celeba": "ViT-L-14", "isic": "BiomedCLIP", "covid": "BiomedCLIP"}
+DEFAULT_MODEL = {"waterbirds": "ViT-L-14", "celeba": "ViT-L-14", "covid": "BiomedCLIP"}
 
 
 def paper_lambda(dataset: str, attr: str, model: str) -> float:
@@ -91,7 +87,6 @@ def parse_args():
     p.add_argument("--lam", type=float, default=None, help="density exponent (default: paper value)")
     p.add_argument("--batch_size", type=int, default=None)
     p.add_argument("--num_workers", type=int, default=4)
-    p.add_argument("--isic_seed", type=int, default=1)
     p.add_argument("--seed", type=int, default=1024)
     p.add_argument("--device", default="cuda:0" if torch.cuda.is_available() else "cpu")
     return p.parse_args()
@@ -119,9 +114,8 @@ def main():
 
     # ------------------------------------------------------------------ data
     ds_cls = DATASETS[args.dataset]
-    extra = {"seed": args.isic_seed} if args.dataset == "isic" else {}
-    ref_pool = ds_cls(args.data_root, cfg["ref_split"], vlm.preprocess, **extra)
-    test_set = ds_cls(args.data_root, "test", vlm.preprocess, **extra)
+    ref_pool = ds_cls(args.data_root, cfg["ref_split"], vlm.preprocess)
+    test_set = ds_cls(args.data_root, "test", vlm.preprocess)
     print("reference pool groups:", group_counts(ref_pool.y_array, ref_pool.a_array))
     print("test groups:", group_counts(test_set.y_array, test_set.a_array))
 

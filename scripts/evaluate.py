@@ -18,11 +18,11 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from dat.io_utils import make_run_dir, save_csv, save_json  # noqa: E402
 from dat.scoring import evaluate_csv  # noqa: E402
 
-# Scoring settings used in the paper runs (lambda = 10 everywhere).
+# Scoring settings used in the paper runs. lambda differs per dataset / variant and is read
+# from the run's config.json (see paper_lambda in compute_scores.py).
 EVAL_DEFAULTS = {
     "waterbirds": dict(eps=1e-4, use_abs=False),
     "celeba": dict(eps=1e-4, use_abs=False),
-    "isic": dict(eps=1e-4, use_abs=True),
     "covid": dict(eps=0.0, use_abs=False),
 }
 
